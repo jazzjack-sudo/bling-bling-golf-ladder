@@ -1,3 +1,4 @@
+(()=>{
 "use strict";
 const $=x=>document.getElementById(x),N=20,KEY="bling-golf-ladder-v4";
 const defaults=['골프공','스크래쳐','똑바로가는티','임금님쌀','소곡주','왼쪽사람 뽀뽀','왼쪽사람 허그','오른쪽사람 뽀뽀','오른쪽사람 허그','앞사람 윙크3번','모두에게 하트','왼쪽사람 1분쳐다보기','오른쪽사람 1분쳐다보기','멋진 골프 스윙 포즈 3초','홀인원 세리머니','골프로 이행시 짓기','앞사람 칭찬 한마디','골프 명언 한마디','10초간 웃음 참기','모두에게 덕담 한마디'];
@@ -28,3 +29,5 @@ function download(h){let u=URL.createObjectURL(new Blob(['\uFEFF'+csv(h)],{type:
 function renderHistory(){$('history').innerHTML=history.length?history.map((h,i)=>'<details><summary>'+esc(h.date)+' · '+h.count+'/20명</summary>'+h.records.map(r=>'<div class="row"><span>'+r.number+'. '+esc(r.name)+'</span><b>'+esc(r.result)+'</b></div>').join('')+'<button data-export="'+i+'">CSV 저장</button></details>').join(''):'이전 기록 없음';$('history').querySelectorAll('[data-export]').forEach(b=>b.onclick=()=>download(history[+b.dataset.export]))}
 read();fillRoster();if(state)render();else newGame(true);renderHistory();
 $('start').onclick=()=>newGame();$('random').onclick=()=>{let a=state.names.map((_,i)=>i).filter(i=>!state.done.includes(i));if(a.length)pick(a[Math.floor(Math.random()*a.length)])};$('all').onclick=()=>{if(!confirm('남은 모든 결과를 공개할까요?'))return;state.done=Array.from({length:N},(_,i)=>i);state.active=-1;speechText="";render();archive();if($('effect').checked)popSound();if($('voice').checked)speak('블링블링 골프클럽, 스무 명 전원 추첨이 완료되었습니다.');celebrate()};$('repeat').onclick=()=>{if(speechText)speak(speechText)};$('test').onclick=()=>speak('블링블링 골프클럽! 축하합니다. 당첨 상품은 골프공입니다.');$('voice').onchange=()=>{if(!$('voice').checked)stopSpeech();persist()};$('effect').onchange=persist;$('export').onclick=()=>download(snapshot());$('copy').onclick=async()=>{const t=csv(snapshot());try{await navigator.clipboard.writeText(t);status('결과를 복사했습니다.')}catch(e){let a=document.createElement('textarea');a.value=t;a.setAttribute('aria-label','복사용 결과');$('log').prepend(a);a.select();status('선택된 결과를 복사하세요.')}};
+
+})();
