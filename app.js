@@ -1,12 +1,12 @@
 (()=>{
 "use strict";
-const $=id=>document.getElementById(id),N=25,KEY='bling-golf-ladder-v6',OLDKEY='bling-golf-ladder-v5',LEGACYKEY='bling-golf-ladder-v4';
-const defaults=["골프공","스크래쳐","똑바로가는티","임금님쌀","소곡주","왼쪽사람 손뽀뽀 3번","오른쪽사람 손뽀뽀 3번","왼쪽사람 팔꿈치뽀뽀 3번","오른쪽사람 팔꿈치뽀뽀 3번","왼쪽사람 무릎뽀뽀 3번","오른쪽사람 무릎뽀뽀 3번","왼쪽사람 10초간 허그","오른쪽사람 10초간 허그","앞사람 윙크 3번","왼쪽사람에게 윙크 5번","오른쪽사람에게 윙크 5번","모두에게 하트 10초간","왼쪽사람 1분 쳐다보기","오른쪽사람 1분 쳐다보기","멋진 골프 스윙 포즈 3초","홀인원 세리머니","골프로 이행시 짓기","골프 명언 한마디","30초간 웃음 참기","모두에게 덕담 한마디"];
+const $=id=>document.getElementById(id),N=25,KEY='bling-golf-ladder-v7',OLDKEY='bling-golf-ladder-v6',LEGACYKEY='bling-golf-ladder-v5',EARLYKEY='bling-golf-ladder-v4';
+const defaults=["타이틀리스트 골프공","아이언스크래쳐","똑바로가는티","임금님쌀","소곡주","왼쪽사람 손등뽀뽀 3번 (쪽소리필수)","오른쪽사람 손등뽀뽀 3번 (쪽소리필수)","왼쪽사람 팔꿈치뽀뽀 3번","오른쪽사람 팔꿈치뽀뽀 3번","왼쪽사람 어깨뽀뽀 3번 (쪽소리필수)","오른쪽사람 어깨뽀뽀 3번 (쪽소리필수)","왼쪽사람 10초간 허그","오른쪽사람 10초간 허그","앞사람 윙크 3번","왼쪽사람에게 윙크 5번","오른쪽사람에게 윙크 5번","모두에게 하트 10초간","왼쪽사람 1분 쳐다보기","오른쪽사람 1분 쳐다보기","슬로우스윙포즈 10초간","홀인원 세리머니","황성진 삼행시","안성희 삼행시","30초간 웃음 참기","백종섭 삼행시"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const x=i=>65+i*130,yt=48,yb=370,W=N*130;
 let state=null,history=[],storageOK=true,busy=false,ac=null;
 function status(t){$('status').textContent=t}
-function read(){try{let saved=JSON.parse(localStorage.getItem(KEY)||'null'),old=JSON.parse(localStorage.getItem(OLDKEY)||localStorage.getItem(LEGACYKEY)||'null');history=Array.isArray(saved?.history)?saved.history:Array.isArray(old?.history)?old.history:[];if(saved?.state?.names?.length===N&&saved.state.prizes?.length===N&&Array.isArray(saved.state.done)&&Array.isArray(saved.state.bars))state=saved.state;$('effect').checked=(saved?.effect??old?.effect)!==false;return Array.isArray(old?.state?.names)?old.state.names:[]}catch(e){storageOK=false;return[]}}
+function read(){try{let saved=JSON.parse(localStorage.getItem(KEY)||'null'),old=JSON.parse(localStorage.getItem(OLDKEY)||localStorage.getItem(LEGACYKEY)||localStorage.getItem(EARLYKEY)||'null');history=Array.isArray(saved?.history)?saved.history:Array.isArray(old?.history)?old.history:[];if(saved?.state?.names?.length===N&&saved.state.prizes?.length===N&&Array.isArray(saved.state.done)&&Array.isArray(saved.state.bars))state=saved.state;$('effect').checked=(saved?.effect??old?.effect)!==false;return Array.isArray(old?.state?.names)?old.state.names:[]}catch(e){storageOK=false;return[]}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({state,history,effect:$('effect').checked}));storageOK=true}catch(e){storageOK=false;status('브라우저 저장 불가. CSV로 기록을 보관하세요.')}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function route(i){let p=i,d='M '+x(i)+' '+yt;for(let b of state.bars){if(p===b.i){p++;d+=' V'+b.y+' H'+x(p)}else if(p===b.i+1){p--;d+=' V'+b.y+' H'+x(p)}}return {p,d:d+' V'+yb}}
